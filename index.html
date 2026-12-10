@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bayani Hub helps neighbors share useful items and manage borrowing requests." />
+  <title>Bayani Hub — Share More. Waste Less.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/><path d="m8 10 2.2 2.2L16 7"/>
+        </svg>
+      </div><div>Bayani Hub<small>COMMUNITY RESOURCE SHARING</small></div></div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-view="home">Discover</button>
+        <button data-view="add">Add an item</button>
+        <button data-view="requests">Requests <span id="request-count"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Stronger communities start with sharing</div>
+          <h1>Share more.<br>Waste less.</h1>
+          <p>Borrow what you need from neighbors nearby. List useful things you are happy to lend, discover community resources, and make everyday life a little easier together.</p>
+          <div style="margin-top:19px"><button class="button" data-go="add">＋ List an item</button></div>
+        </div>
+        <div class="hero-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="68" height="68" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 29 32 9l24 20"/><path d="M15 25v29h34V25"/><path d="M26 54V37h12v17"/><path d="M22 28h7M35 28h7"/>
+            <path d="M6 36c4 0 6 2 8 5M58 36c-4 0-6 2-8 5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="stats" aria-label="Community statistics">
+        <div class="stat"><div class="stat-label">Total listed items</div><div class="stat-value" id="stat-total">0</div></div>
+        <div class="stat"><div class="stat-label">Available now</div><div class="stat-value" id="stat-available">0</div></div>
+        <div class="stat"><div class="stat-label">Currently borrowed</div><div class="stat-value" id="stat-borrowed">0</div></div>
+        <div class="stat"><div class="stat-label">Pending requests</div><div class="stat-value" id="stat-pending">0</div></div>
+      </div>
+      <div class="section-head">
+        <div><h2>Community resources</h2><div class="sub">Find something useful to borrow from a neighbor.</div></div>
+        <div class="toolbar">
+          <input class="search" id="search" type="search" placeholder="Search items..." aria-label="Search items">
+          <select class="filter" id="category-filter" aria-label="Filter by category">
+            <option value="all">All categories</option><option>Tools</option><option>Books</option><option>Electronics</option><option>Garden</option><option>Kitchen</option><option>Sports</option><option>Other</option>
+          </select>
+          <select class="filter" id="status-filter" aria-label="Filter by status">
+            <option value="all">All statuses</option><option value="available">Available</option><option value="borrowed">Borrowed</option>
+          </select>
+        </div>
+      </div>
+      <div class="items-grid" id="items-grid"></div>
+    </section>
+
+    <section id="view-add" class="hidden">
+      <div class="section-head"><div><h2>List a community item</h2><div class="sub">Share something useful with your neighbors.</div></div></div>
+      <div class="panel">
+        <div class="notice">Please only list items you own or have permission to lend. Coordinate pickup and return details directly with your neighbor.</div>
+        <form id="item-form">
+          <div class="form-grid">
+            <div class="field"><label for="item-name">Item name *</label><input id="item-name" required maxlength="60" placeholder="e.g. Cordless electric drill"></div>
+            <div class="field"><label for="item-category">Category *</label><select id="item-category" required><option value="">Choose a category</option><option>Tools</option><option>Books</option><option>Electronics</option><option>Garden</option><option>Kitchen</option><option>Sports</option><option>Other</option></select></div>
+            <div class="field"><label for="owner-name">Owner name *</label><input id="owner-name" required maxlength="50" placeholder="Your name"></div>
+            <div class="field"><label for="item-location">Pickup area (optional)</label><input id="item-location" maxlength="70" placeholder="e.g. Near the barangay hall"></div>
+            <div class="field full"><label for="item-description">Description *</label><textarea id="item-description" required maxlength="240" placeholder="Describe the item's condition and any borrowing notes."></textarea></div>
+            <div class="full"><button class="button" type="submit">Save community item</button> <button class="button secondary" type="reset">Clear form</button></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-requests" class="hidden">
+      <div class="section-head"><div><h2>Borrowing requests</h2><div class="sub">Review requests and keep item availability up to date.</div></div></div>
+      <div class="panel"><div id="requests-list" class="request-list"></div></div>
+    </section>
+  </main>
+  <footer>Bayani Hub · A community sharing demo · Data is saved in this browser only.</footer>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
